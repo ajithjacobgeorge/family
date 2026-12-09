@@ -1,5 +1,5 @@
 // Relationship form — add a relationship between two existing members
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { X, Link2 } from 'lucide-react';
 import { useAppStore, saveRelationship } from '../store';
 import { newId, now } from '../utils';

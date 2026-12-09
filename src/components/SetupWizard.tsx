@@ -1,5 +1,5 @@
 // Setup wizard shown on first launch
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { TreePine, Lock, Users } from 'lucide-react';
 import { useAppStore, saveSettings, saveBranch } from '../store';
 import { hashPin, newId, now, BRANCH_COLORS } from '../utils';

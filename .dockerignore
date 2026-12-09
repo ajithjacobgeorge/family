@@ -1,0 +1,10 @@
+node_modules
+dist
+release
+.git
+.DS_Store
+*.tar.gz
+*.local
+.vscode
+.idea
+

@@ -1,0 +1,13 @@
+services:
+  family-portal:
+    image: ghcr.io/ajithjacobgeorge/family:latest
+    container_name: family-heritage-portal
+    ports:
+      - "${BIND_HOST:-0.0.0.0}:${PORT:-8080}:80"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+

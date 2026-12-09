@@ -1,7 +1,7 @@
 // Sidebar navigation component
 import React from 'react';
 import {
-  TreePine, Users, BookOpen, FolderTree, Settings,
+  TreePine, Users, BookOpen, Settings,
   LogOut, ShieldCheck, Eye, Menu, X, GitBranch
 } from 'lucide-react';
 import { useAppStore } from '../store';

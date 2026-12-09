@@ -1,13 +1,12 @@
 // Member profile drawer (right panel)
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
-  X, Edit2, Trash2, UserPlus, Heart, Baby, Users,
+  X, Edit2, Trash2, UserPlus,
   Calendar, MapPin, Briefcase, Droplets, Phone, Mail,
   ChevronRight
 } from 'lucide-react';
 import { useAppStore, deleteMemberFromDB, deleteRelationshipFromDB } from '../store';
-import { getInitials, formatDate, getRelationLabel } from '../utils';
-import type { Member, RelationType } from '../types';
+import { getInitials, formatDate } from '../utils';
 import { MemberForm } from './MemberForm';
 import { RelationshipForm } from './RelationshipForm';
 

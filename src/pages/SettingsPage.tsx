@@ -1,8 +1,8 @@
 // Settings page — family name, passcode change, kinship finder, data backup/restore
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
-  Settings, Lock, Download, Upload, Trash2, Search,
-  RefreshCw, ShieldCheck, AlertTriangle
+  Lock, Download, Upload, Search,
+  ShieldCheck, AlertTriangle
 } from 'lucide-react';
 import { useAppStore, saveSettings } from '../store';
 import { hashPin, verifyPin, findKinshipPath, exportJSON, now } from '../utils';

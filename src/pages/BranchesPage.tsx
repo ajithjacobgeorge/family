@@ -1,5 +1,5 @@
 // Branches management page
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Plus, X, Edit2, Trash2, GitBranch, Users } from 'lucide-react';
 import { useAppStore, saveBranch, deleteBranchFromDB } from '../store';
 import { newId, now, getNextBranchColor, BRANCH_COLORS } from '../utils';

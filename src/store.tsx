@@ -1,7 +1,8 @@
 // ============================================================
 // APP STORE — React Context + useReducer
 // ============================================================
-import React, { createContext, useContext, useReducer, useEffect, ReactNode } from 'react';
+import type React from 'react';
+import { createContext, useContext, useReducer, useEffect, type ReactNode } from 'react';
 import { db } from './db';
 import type { Member, Relationship, Branch, HistoryEvent, AppSettings } from './types';
 
@@ -127,7 +128,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
           relationships,
           branches,
           history,
-          loading: false,
         },
       });
     })();

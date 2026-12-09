@@ -1,11 +1,10 @@
 // Directory page — searchable member rolodex
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { Search, Download, UserPlus, Filter, X } from 'lucide-react';
 import { useAppStore } from '../store';
 import { getInitials, formatDate, exportCSV } from '../utils';
 import { MemberForm } from '../components/MemberForm';
 import { ProfileDrawer } from '../components/ProfileDrawer';
-import type { Member } from '../types';
 
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
 

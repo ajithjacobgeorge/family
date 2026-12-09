@@ -1,0 +1,10 @@
+services:
+  family-portal:
+    build:
+      context: .
+      dockerfile: ${DOCKERFILE:-Dockerfile}
+    container_name: family-heritage-portal
+    ports:
+      - "${BIND_HOST:-0.0.0.0}:${PORT:-8080}:80"
+    restart: unless-stopped
+

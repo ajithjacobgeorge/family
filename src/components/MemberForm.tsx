@@ -1,5 +1,5 @@
 // Member form modal — add/edit members + relationship wizard
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { X, UserPlus } from 'lucide-react';
 import { useAppStore, saveMember, saveRelationship } from '../store';
 import { newId, now, randomAvatarColor } from '../utils';
@@ -22,7 +22,6 @@ const RELATION_OPTIONS: { value: RelationType; label: string }[] = [
 export function MemberForm({ editMember, defaultRelation, onClose }: MemberFormProps) {
   const { state, dispatch } = useAppStore();
   const isAdmin = state.authLevel === 'admin';
-  if (!isAdmin) return null;
 
   const [form, setForm] = useState<Partial<Member>>({
     firstName: '',
@@ -50,6 +49,8 @@ export function MemberForm({ editMember, defaultRelation, onClose }: MemberFormP
   const [relType, setRelType] = useState<RelationType>(defaultRelation?.type ?? 'parent_child');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+
+  if (!isAdmin) return null;
 
   const set = (field: keyof Member, value: unknown) =>
     setForm(f => ({ ...f, [field]: value }));

@@ -1,5 +1,5 @@
 // History page — family chronicles and timeline
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { Plus, X, Edit2, Trash2, BookOpen, Globe } from 'lucide-react';
 import { useAppStore, saveHistoryEvent, deleteHistoryEvent } from '../store';
 import { newId, now, formatDate } from '../utils';

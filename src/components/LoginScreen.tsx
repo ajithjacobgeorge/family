@@ -1,5 +1,5 @@
 // Login screen with viewer / admin mode selection
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { TreePine, Eye, ShieldCheck } from 'lucide-react';
 import { useAppStore } from '../store';
 import { verifyPin } from '../utils';

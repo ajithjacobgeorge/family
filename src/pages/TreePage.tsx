@@ -1,10 +1,10 @@
 // ============================================================
 // FAMILY TREE PAGE — Free-form pan/zoom canvas with D3 layout
 // ============================================================
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import * as d3 from 'd3';
 import {
-  ZoomIn, ZoomOut, Maximize2, UserPlus, Search, RefreshCw, Eye, EyeOff
+  ZoomIn, ZoomOut, Maximize2, UserPlus, Search, Eye, EyeOff
 } from 'lucide-react';
 import { useAppStore } from '../store';
 import { getInitials } from '../utils';
