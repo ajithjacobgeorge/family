@@ -145,6 +145,9 @@ func newHandler(rootDir string) http.Handler {
 		}
 		w.Header().Set("Cache-Control", cacheControl)
 		w.Header().Set("Vary", "Accept-Encoding")
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		w.Header().Set("X-Frame-Options", "SAMEORIGIN")
+		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
 
 		if isCompressible(ext) &&
 			r.Method != http.MethodHead &&
@@ -176,6 +179,10 @@ func main() {
 		Addr:              *addr,
 		Handler:           newHandler(*dir),
 		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       10 * time.Second,
+		WriteTimeout:      15 * time.Second,
+		IdleTimeout:       60 * time.Second,
+		MaxHeaderBytes:    64 << 10,
 	}
 
 	stop := make(chan os.Signal, 1)

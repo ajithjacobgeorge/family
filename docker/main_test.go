@@ -50,6 +50,9 @@ func TestStaticServer(t *testing.T) {
 	if got := rec.Header().Get("Cache-Control"); got != "no-cache" {
 		t.Fatalf("expected no-cache, got %q", got)
 	}
+	if got := rec.Header().Get("X-Content-Type-Options"); got != "nosniff" {
+		t.Fatalf("expected nosniff header, got %q", got)
+	}
 	gzr, err := gzip.NewReader(rec.Body)
 	if err != nil {
 		t.Fatal(err)

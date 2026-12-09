@@ -1,5 +1,5 @@
-# Stage 1: Build static web bundle
-FROM node:22-alpine AS web-builder
+# Stage 1: Build static web bundle (Node 26 LTS includes Brotli CVE-2026-111497 fix)
+FROM node:26-alpine AS web-builder
 
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -10,8 +10,8 @@ COPY public ./public
 COPY src ./src
 RUN npm run build
 
-# Stage 2: Build static HTTP server binary (x86-64-v1 for AMD Athlon II compatibility)
-FROM golang:1.24-alpine AS server-builder
+# Stage 2: Build static HTTP server binary (Go 1.27+ stdlib security fixes, x86-64-v1 for AMD Athlon II)
+FROM golang:1.27-alpine AS server-builder
 
 WORKDIR /src
 COPY docker/ ./

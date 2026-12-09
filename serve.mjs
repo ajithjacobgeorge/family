@@ -28,6 +28,9 @@ function sendFile(res, filePath, cacheControl) {
   res.writeHead(200, {
     'Content-Type': contentType,
     'Cache-Control': cacheControl,
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'SAMEORIGIN',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
   });
   fs.createReadStream(filePath).pipe(res);
 }
